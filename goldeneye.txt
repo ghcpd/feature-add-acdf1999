@@ -1,0 +1,1398 @@
+# 🤖 Copilot CLI Session
+
+> [!NOTE]
+> - **Session ID:** `6a7ef699-1330-4ee1-831b-54d94bb920f9`  
+> - **Started:** 4/13/2026, 5:56:31 AM  
+> - **Duration:** 1m 47s  
+> - **Exported:** 4/13/2026, 5:58:18 AM  
+
+---
+
+<sub>⏱️ 1s</sub>
+
+### 👤 User
+
+Read the file /tmp/prompt_37080d9f.txt for your full task instructions. Follow them precisely.
+
+---
+
+<sub>⏱️ 7s</sub>
+
+### 💬 Copilot
+
+I’m pulling in the task details and the relevant project context now.
+
+---
+
+<sub>⏱️ 7s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/prompt_37080d9f.txt.**
+
+/tmp/prompt_37080d9f.txt
+
+<details>
+<summary>57 lines</summary>
+
+````
+1. You are an expert software engineer working in a repository to fix a reported issue.
+2. 
+3. Your task is to read the issue description, inspect the relevant code and tests, and implement the smallest correct patch.
+4. 
+5. ## Repository
+6. - Repo: simplejson/simplejson
+7. - Local repo: /tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo  (read & edit files here)
+8. - Docker container: bugbash-060c54fe  (test here, repo mounted at /repo)
+9. 
+10. ## Problem Statement
+11. After upgrading simplejson to the latest version, I noticed that custom separators are being ignored when I also use indentation. For example, I used to do something like:
+12. 
+13. ```python
+14. import simplejson as json
+15. result = json.dumps([1, 2, 3, 4], indent=0, separators=(', ', ': '))
+16. ```
+17. 
+18. I expected the output to be `[\n1, \n2, \n3, \n4\n]` — with a space after the comma between items, like I specified. But instead, all my items are separated by just a bare comma with no space: `[\n1,\n2,\n3,\n4\n]`.
+19. 
+20. It seems like the `separators` parameter is being completely overridden whenever `indent` is set. The same thing happens with `json.dump()` to a file and when using the `JSONEncoder` class directly. If I pass `separators=(' | ', ': ')` with `indent=2`, the output still uses just a plain comma between items — my custom separator is nowhere to be found.
+21. 
+22. Weirdly, the `key_separator` (the second element of the tuple) seems to still work fine — it's just the `item_separator` (first element) that gets replaced with a bare comma. And if I don't use `indent` at all, separators work perfectly.
+23. 
+24. I'm running Python 3.11 on Linux. I don't think this is a platform issue since it happens consistently. Maybe the upgrade changed how indentation mode defaults work? Or possibly there's some new option that is conflicting with the separator settings? I'm not sure what changed but this used to work in the previous version.
+25. 
+26. ## Setup (if needed)
+27. ```bash
+28. docker exec bugbash-060c54fe bash -c "cd /repo && pip install -e ."
+29. ```
+30. 
+31. ## Testing
+32. Files are bind-mounted — edits in /tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo are immediately visible
+33. in the container. No sync step is needed.
+34. ```bash
+35. docker exec bugbash-060c54fe bash -c "cd /repo && python3 -m pytest simplejson/tests/test_indent.py::TestIndent::test_separators simplejson/tests/test_separators.py::TestSeparators::test_separators -xvs"
+36. ```
+37. 
+38. ## Workflow
+39. 1. **Explore**: Read and explore the local repo at /tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo.
+40. 2. **Root Cause**: Analyze the problem statement to identify the root cause.
+41. 3. **Write a Verification Test**: Write a small focused test that reproduces the bug.
+42.    - The test should FAIL on the current code and PASS after your fix.
+43.    - Run the test to confirm it fails.
+44. 4. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo.
+45. 5. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+46.    docker exec bugbash-060c54fe bash -c "cd /repo && python3 -m pytest simplejson/tests/test_indent.py::TestIndent::test_separators simplejson/tests/test_separators.py::TestSeparators::test_separators -xvs"
+47. 6. **Iterate** until all tests pass.
+48. 7. **Remove Your Verification Test**: Revert ALL test changes.
+49.    Use `git checkout -- <test_file>` in /tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo to revert each test file.
+50. 8. **Final Patch**: Run `cd /tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo && git diff` to output the final patch
+51.    (bug fix only, no test additions).
+52. 
+53. IMPORTANT:
+54. - Only modify files necessary to fix the bug.
+55. - The verification test is for development only — remove it before the final patch.
+56. - Ensure ALL existing tests still pass.
+57.
+````
+
+</details>
+
+
+---
+
+<sub>⏱️ 7s</sub>
+
+### ✅ `bash`
+
+**Inspect repo state**
+
+$ git --no-pager status --short && echo '---' && find . -maxdepth 2 -type f | sort | sed 's#^./##' | head -200
+
+<details>
+<summary>38 lines</summary>
+
+```
+?? final_prompt.txt
+---
+.editorconfig
+.git/COMMIT_EDITMSG
+.git/HEAD
+.git/config
+.git/description
+.git/index
+.github/copilot-instructions.md
+.gitignore
+.pytest_cache/.gitignore
+.pytest_cache/CACHEDIR.TAG
+.pytest_cache/README.md
+.vscode/settings.json
+CHANGES.txt
+Dockerfile
+LICENSE.txt
+MANIFEST.in
+README.rst
+case_metadata.json
+conf.py
+final_prompt.txt
+index.rst
+scripts/make_docs.py
+setup.py
+simplejson/__init__.py
+simplejson/_speedups.c
+simplejson/_speedups.cpython-311-x86_64-linux-gnu.so
+simplejson/compat.py
+simplejson/decoder.py
+simplejson/encoder.py
+simplejson/errors.py
+simplejson/ordered_dict.py
+simplejson/raw_json.py
+simplejson/scanner.py
+simplejson/tool.py
+test_synthetic_3.py
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 18s</sub>
+
+### 💬 Copilot
+
+I’ve confirmed this is in the encoder path; I’m narrowing the exact override now.
+
+---
+
+<sub>⏱️ 18s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "item_separator|key_separator|separators|indent",
+  "path": "/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson",
+  "output_mode": "content",
+  "glob": "*.py",
+  "n": true,
+  "head_limit": 300
+}
+```
+
+</details>
+
+<details>
+<summary>105 lines</summary>
+
+```
+/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/tool.py:        json.dump(obj, outfile, sort_keys=True, indent='    ', use_decimal=True)
+/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/__init__.py:    >>> json.dumps(obj, separators=(',',':'), sort_keys=True)
+/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/__init__.py:    >>> print(json.dumps({'4': 5, '6': 7}, sort_keys=True, indent='    '))
+/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/__init__.py:    ...         yield json.dumps(obj, separators=(',',':')) + '\n'
+/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/__init__.py:         allow_nan=False, cls=None, indent=None, separators=None,
+/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/__init__.py:    If *indent* is a string, then JSON array elements and object members
+/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/__init__.py:    If specified, *separators* should be an
+/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/__init__.py:    ``(item_separator, key_separator)`` tuple.  The default is ``(', ', ': ')``
+/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/__init__.py:    if *indent* is ``None`` and ``(',', ': ')`` otherwise.  To get the most
+/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/__init__.py:        cls is None and indent is None and separators is None and
+/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/__init__.py:            check_circular=check_circular, allow_nan=allow_nan, indent=indent,
+/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/__init__.py:            separators=separators, encoding=encoding,
+/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/__init__.py:          allow_nan=False, cls=None, indent=None, separators=None,
+/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/__init__.py:    If ``indent`` is a string, then JSON array elements and object members
+/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/__init__.py:    If specified, ``separators`` should be an
+/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/__init__.py:    ``(item_separator, key_separator)`` tuple.  The default is ``(', ', ': ')``
+/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/__init__.py:    if *indent* is ``None`` and ``(',', ': ')`` otherwise.  To get the most
+/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/__init__.py:        cls is None and indent is None and separators is None and
+/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/__init__.py:        check_circular=check_circular, allow_nan=allow_nan, indent=indent,
+/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/__init__.py:        separators=separators, encoding=encoding, default=default,
+/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/encoder.py:    item_separator = ', '
+/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/encoder.py:    key_separator = ': '
+/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/encoder.py:                 indent=None, separators=None, encoding='utf-8', default=None,
+/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/encoder.py:        If indent is a string, then JSON array elements and object members
+/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/encoder.py:        If specified, separators should be an (item_separator, key_separator)
+/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/encoder.py:        tuple.  The default is (', ', ': ') if *indent* is ``None`` and
+/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/encoder.py:        if indent is not None and not isinstance(indent, string_types):
+/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/encoder.py:            indent = indent * ' '
+/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/encoder.py:        self.indent = indent
+/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/encoder.py:        if separators is not None:
+/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/encoder.py:            self.item_separator, self.key_separator = separators
+/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/encoder.py:        if indent is not None:
+/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/encoder.py:            self.item_separator = ','
+/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/encoder.py:        if (c_make_encoder is not None and self.indent is None):
+/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/encoder.py:                markers, self.default, _encoder, self.indent,
+/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/encoder.py:                self.key_separator, self.item_separator, self.sort_keys,
+/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/encoder.py:                markers, self.default, _encoder, self.indent, floatstr,
+/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/encoder.py:                self.key_separator, self.item_separator, self.sort_keys,
+/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/encoder.py:def _make_iterencode(markers, _default, _encoder, _indent, _floatstr,
+/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/encoder.py:        _key_separator, _item_separator, _sort_keys, _skipkeys,
+/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/encoder.py:    def _iterencode_list(lst, _current_indent_level):
+/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/encoder.py:        if _indent is not None:
+/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/encoder.py:            _current_indent_level += 1
+/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/encoder.py:            newline_indent = '\n' + (_indent * _current_indent_level)
+/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/encoder.py:            separator = _item_separator + newline_indent
+/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/encoder.py:            buf += newline_indent
+/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/encoder.py:            newline_indent = None
+/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/encoder.py:            separator = _item_separator
+/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/encoder.py:                    chunks = _iterencode(for_json[0], _current_indent_level)
+/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/encoder.py:                    chunks = _iterencode_list(value, _current_indent_level)
+/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/encoder.py:                                                  _current_indent_level)
+/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/encoder.py:                        chunks = _iterencode_list(value, _current_indent_level)
+/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/encoder.py:                        chunks = _iterencode_dict(value, _current_indent_level)
+/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/encoder.py:                        chunks = _iterencode(value, _current_indent_level)
+/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/encoder.py:            if newline_indent is not None:
+/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/encoder.py:                _current_indent_level -= 1
+/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/encoder.py:                yield '\n' + (_indent * _current_indent_level)
+/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/encoder.py:    def _iterencode_dict(dct, _current_indent_level):
+/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/encoder.py:        if _indent is not None:
+/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/encoder.py:            _current_indent_level += 1
+/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/encoder.py:            newline_indent = '\n' + (_indent * _current_indent_level)
+/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/encoder.py:            item_separator = _item_separator + newline_indent
+/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/encoder.py:            yield newline_indent
+/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/encoder.py:            newline_indent = None
+/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/encoder.py:            item_separator = _item_separator
+/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/encoder.py:                yield item_separator
+/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/encoder.py:            yield _key_separator
+/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/encoder.py:                    chunks = _iterencode(for_json[0], _current_indent_level)
+/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/encoder.py:                    chunks = _iterencode_list(value, _current_indent_level)
+/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/encoder.py:                                                  _current_indent_level)
+/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/encoder.py:                        chunks = _iterencode_list(value, _current_indent_level)
+/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/encoder.py:                        chunks = _iterencode_dict(value, _current_indent_level)
+/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/encoder.py:                        chunks = _iterencode(value, _current_indent_level)
+/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/encoder.py:        if newline_indent is not None:
+/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/encoder.py:            _current_indent_level -= 1
+/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/encoder.py:            yield '\n' + (_indent * _current_indent_level)
+/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/encoder.py:    def _iterencode(o, _current_indent_level):
+/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/encoder.py:                for chunk in _iterencode(for_json[0], _current_indent_level):
+/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/encoder.py:                for chunk in _iterencode_list(o, _current_indent_level):
+/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/encoder.py:                    for chunk in _iterencode_dict(dct, _current_indent_level):
+/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/encoder.py:                    for chunk in _iterencode_list(o, _current_indent_level):
+/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/encoder.py:                    for chunk in _iterencode_dict(o, _current_indent_level):
+/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/encoder.py:                        for chunk in _iterencode_list(o, _current_indent_level):
+/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/encoder.py:                    for chunk in _iterencode(o, _current_indent_level):
+/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/tests/test_iterable.py:            for opts in [{}, {'indent': 2}]:
+/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/tests/test_dump.py:    def test_indent_unknown_type_acceptance(self):
+/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/tests/test_dump.py:        The indent parameter should accept any type which pretends to be
+/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/tests/test_dump.py:        s = json.dumps([0, 1, 2], indent=AwesomeInt(3))
+/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/tests/test_separators.py:    def test_separators(self):
+/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/tests/test_separators.py:        d2 = json.dumps(h, indent='  ', sort_keys=True, separators=(' ,', ' : '))
+/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/tests/test_indent.py:    def test_indent(self):
+/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/tests/test_indent.py:        d2 = json.dumps(h, indent='\t', sort_keys=True, separators=(',', ': '))
+/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/tests/test_indent.py:        d3 = json.dumps(h, indent='  ', sort_keys=True, separators=(',', ': '))
+/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/tests/test_indent.py:        d4 = json.dumps(h, indent=2, sort_keys=True, separators=(',', ': '))
+/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/tests/test_indent.py:    def test_indent0(self):
+/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/tests/test_indent.py:        def check(indent, expected):
+/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/tests/test_indent.py:            d1 = json.dumps(h, indent=indent)
+/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/tests/test_indent.py:            json.dump(h, sio, indent=indent)
+/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/tests/test_indent.py:        # indent=0 should emit newlines
+/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/tests/test_indent.py:        # indent=None is more compact
+/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/tests/test_indent.py:    def test_separators(self):
+/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/tests/test_indent.py:        # Ensure that separators still works
+/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/tests/test_indent.py:            json.dumps(lst, indent=0, separators=(', ', ': ')))
+/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/tests/test_indent.py:            json.dumps(lst, indent=0, separators=(',', ': ')))
+/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/tests/test_indent.py:            json.dumps(lst, indent=0))
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 18s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/encoder.py.**
+
+/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/encoder.py (lines 1-420)
+
+<details>
+<summary>420 lines</summary>
+
+```
+1. """Implementation of JSONEncoder
+2. """
+3. from __future__ import absolute_import
+4. import re
+5. from operator import itemgetter
+6. # Do not import Decimal directly to avoid reload issues
+7. import decimal
+8. from .compat import binary_type, text_type, string_types, integer_types, PY3, is_gil_enabled
+9. 
+10. def _import_speedups():
+11.     if not is_gil_enabled():
+12.         return None, None
+13.     try:
+14.         from . import _speedups
+15.         return _speedups.encode_basestring_ascii, _speedups.make_encoder
+16.     except ImportError:
+17.         return None, None
+18. c_encode_basestring_ascii, c_make_encoder = _import_speedups()
+19. 
+20. from .decoder import PosInf
+21. from .raw_json import RawJSON
+22. 
+23. ESCAPE = re.compile(r'[\x00-\x1f\\"]')
+24. ESCAPE_ASCII = re.compile(r'([\\"]|[^\ -~])')
+25. HAS_UTF8 = re.compile(r'[\x80-\xff]')
+26. ESCAPE_DCT = {
+27.     '\\': '\\\\',
+28.     '"': '\\"',
+29.     '\b': '\\b',
+30.     '\f': '\\f',
+31.     '\n': '\\n',
+32.     '\r': '\\r',
+33.     '\t': '\\t',
+34. }
+35. for i in range(0x20):
+36.     #ESCAPE_DCT.setdefault(chr(i), '\\u{0:04x}'.format(i))
+37.     ESCAPE_DCT.setdefault(chr(i), '\\u%04x' % (i,))
+38. del i
+39. 
+40. FLOAT_REPR = repr
+41. 
+42. def encode_basestring(s, _PY3=PY3, _q=u'"'):
+43.     """Return a JSON representation of a Python string
+44. 
+45.     """
+46.     if _PY3:
+47.         if isinstance(s, bytes):
+48.             s = str(s, 'utf-8')
+49.         elif type(s) is not str:
+50.             # convert an str subclass instance to exact str
+51.             # raise a TypeError otherwise
+52.             s = str.__str__(s)
+53.     else:
+54.         if isinstance(s, str) and HAS_UTF8.search(s) is not None:
+55.             s = unicode(s, 'utf-8')
+56.         elif type(s) not in (str, unicode):
+57.             # convert an str subclass instance to exact str
+58.             # convert a unicode subclass instance to exact unicode
+59.             # raise a TypeError otherwise
+60.             if isinstance(s, str):
+61.                 s = str.__str__(s)
+62.             else:
+63.                 s = unicode.__getnewargs__(s)[0]
+64.     def replace(match):
+65.         return ESCAPE_DCT[match.group(0)]
+66.     return _q + ESCAPE.sub(replace, s) + _q
+67. 
+68. 
+69. def py_encode_basestring_ascii(s, _PY3=PY3):
+70.     """Return an ASCII-only JSON representation of a Python string
+71. 
+72.     """
+73.     if _PY3:
+74.         if isinstance(s, bytes):
+75.             s = str(s, 'utf-8')
+76.         elif type(s) is not str:
+77.             # convert an str subclass instance to exact str
+78.             # raise a TypeError otherwise
+79.             s = str.__str__(s)
+80.     else:
+81.         if isinstance(s, str) and HAS_UTF8.search(s) is not None:
+82.             s = unicode(s, 'utf-8')
+83.         elif type(s) not in (str, unicode):
+84.             # convert an str subclass instance to exact str
+85.             # convert a unicode subclass instance to exact unicode
+86.             # raise a TypeError otherwise
+87.             if isinstance(s, str):
+88.                 s = str.__str__(s)
+89.             else:
+90.                 s = unicode.__getnewargs__(s)[0]
+91.     def replace(match):
+92.         s = match.group(0)
+93.         try:
+94.             return ESCAPE_DCT[s]
+95.         except KeyError:
+96.             n = ord(s)
+97.             if n < 0x10000:
+98.                 #return '\\u{0:04x}'.format(n)
+99.                 return '\\u%04x' % (n,)
+100.             else:
+101.                 # surrogate pair
+102.                 n -= 0x10000
+103.                 s1 = 0xd800 | ((n >> 10) & 0x3ff)
+104.                 s2 = 0xdc00 | (n & 0x3ff)
+105.                 #return '\\u{0:04x}\\u{1:04x}'.format(s1, s2)
+106.                 return '\\u%04x\\u%04x' % (s1, s2)
+107.     return '"' + str(ESCAPE_ASCII.sub(replace, s)) + '"'
+108. 
+109. 
+110. encode_basestring_ascii = (
+111.     c_encode_basestring_ascii or py_encode_basestring_ascii)
+112. 
+113. class JSONEncoder(object):
+114.     """Extensible JSON <http://json.org> encoder for Python data structures.
+115. 
+116.     Supports the following objects and types by default:
+117. 
+118.     +-------------------+---------------+
+119.     | Python            | JSON          |
+120.     +===================+===============+
+121.     | dict, namedtuple  | object        |
+122.     +-------------------+---------------+
+123.     | list, tuple       | array         |
+124.     +-------------------+---------------+
+125.     | str, unicode      | string        |
+126.     +-------------------+---------------+
+127.     | int, long, float  | number        |
+128.     +-------------------+---------------+
+129.     | True              | true          |
+130.     +-------------------+---------------+
+131.     | False             | false         |
+132.     +-------------------+---------------+
+133.     | None              | null          |
+134.     +-------------------+---------------+
+135. 
+136.     To extend this to recognize other objects, subclass and implement a
+137.     ``.default()`` method with another method that returns a serializable
+138.     object for ``o`` if possible, otherwise it should call the superclass
+139.     implementation (to raise ``TypeError``).
+140. 
+141.     """
+142.     item_separator = ', '
+143.     key_separator = ': '
+144. 
+145.     def __init__(self, skipkeys=False, ensure_ascii=True,
+146.                  check_circular=True, allow_nan=False, sort_keys=False,
+147.                  indent=None, separators=None, encoding='utf-8', default=None,
+148.                  use_decimal=True, namedtuple_as_object=True,
+149.                  tuple_as_array=True, bigint_as_string=False,
+150.                  item_sort_key=None, for_json=False, ignore_nan=False,
+151.                  int_as_string_bitcount=None, iterable_as_array=False,
+152.                  omit_none=False, key_transform=None,
+153.                  float_precision=None):
+154.         """Constructor for JSONEncoder, with sensible defaults.
+155. 
+156.         If skipkeys is false, then it is a TypeError to attempt
+157.         encoding of keys that are not str, int, long, float or None.  If
+158.         skipkeys is True, such items are simply skipped.
+159. 
+160.         If ensure_ascii is true, the output is guaranteed to be str
+161.         objects with all incoming unicode characters escaped.  If
+162.         ensure_ascii is false, the output will be unicode object.
+163. 
+164.         If check_circular is true, then lists, dicts, and custom encoded
+165.         objects will be checked for circular references during encoding to
+166.         prevent an infinite recursion (which would cause an OverflowError).
+167.         Otherwise, no such check takes place.
+168. 
+169.         If allow_nan is true (default: False), then out of range float
+170.         values (nan, inf, -inf) will be serialized to
+171.         their JavaScript equivalents (NaN, Infinity, -Infinity)
+172.         instead of raising a ValueError. See
+173.         ignore_nan for ECMA-262 compliant behavior.
+174. 
+175.         If sort_keys is true, then the output of dictionaries will be
+176.         sorted by key; this is useful for regression tests to ensure
+177.         that JSON serializations can be compared on a day-to-day basis.
+178. 
+179.         If indent is a string, then JSON array elements and object members
+180.         will be pretty-printed with a newline followed by that string repeated
+181.         for each level of nesting. ``None`` (the default) selects the most compact
+182.         representation without any newlines. For backwards compatibility with
+183.         versions of simplejson earlier than 2.1.0, an integer is also accepted
+184.         and is converted to a string with that many spaces.
+185. 
+186.         If specified, separators should be an (item_separator, key_separator)
+187.         tuple.  The default is (', ', ': ') if *indent* is ``None`` and
+188.         (',', ': ') otherwise.  To get the most compact JSON representation,
+189.         you should specify (',', ':') to eliminate whitespace.
+190. 
+191.         If specified, default is a function that gets called for objects
+192.         that can't otherwise be serialized.  It should return a JSON encodable
+193.         version of the object or raise a ``TypeError``.
+194. 
+195.         If encoding is not None, then all input strings will be
+196.         transformed into unicode using that encoding prior to JSON-encoding.
+197.         The default is UTF-8.
+198. 
+199.         If use_decimal is true (default: ``True``), ``decimal.Decimal`` will
+200.         be supported directly by the encoder. For the inverse, decode JSON
+201.         with ``parse_float=decimal.Decimal``.
+202. 
+203.         If namedtuple_as_object is true (the default), objects with
+204.         ``_asdict()`` methods will be encoded as JSON objects.
+205. 
+206.         If tuple_as_array is true (the default), tuple (and subclasses) will
+207.         be encoded as JSON arrays.
+208. 
+209.         If *iterable_as_array* is true (default: ``False``),
+210.         any object not in the above table that implements ``__iter__()``
+211.         will be encoded as a JSON array.
+212. 
+213.         If bigint_as_string is true (not the default), ints 2**53 and higher
+214.         or lower than -2**53 will be encoded as strings. This is to avoid the
+215.         rounding that happens in Javascript otherwise.
+216. 
+217.         If int_as_string_bitcount is a positive number (n), then int of size
+218.         greater than or equal to 2**n or lower than or equal to -2**n will be
+219.         encoded as strings.
+220. 
+221.         If specified, item_sort_key is a callable used to sort the items in
+222.         each dictionary. This is useful if you want to sort items other than
+223.         in alphabetical order by key.
+224. 
+225.         If for_json is true (not the default), objects with a ``for_json()``
+226.         method will use the return value of that method for encoding as JSON
+227.         instead of the object.
+228. 
+229.         If *ignore_nan* is true (default: ``False``), then out of range
+230.         :class:`float` values (``nan``, ``inf``, ``-inf``) will be serialized
+231.         as ``null`` in compliance with the ECMA-262 specification. If true,
+232.         this will override *allow_nan*.
+233. 
+234.         If *omit_none* is true (default: ``False``), then dictionary entries
+235.         whose values are ``None`` will be omitted from the JSON output instead
+236.         of being serialized as ``null``.
+237. 
+238.         If *key_transform* is a callable, it will be applied to every
+239.         dictionary key after stringification. This can be used to convert
+240.         key naming conventions (e.g., snake_case to camelCase) during
+241.         serialization. The callable receives a string and must return a string.
+242. 
+243.         If *float_precision* is an integer, then floats will be formatted
+244.         to have at most that many decimal places. For example,
+245.         ``float_precision=2`` would format ``3.14159`` as ``3.14``.
+246.         ``None`` (the default) uses the standard ``repr()`` behavior.
+247. 
+248.         """
+249. 
+250.         self.skipkeys = skipkeys
+251.         self.ensure_ascii = ensure_ascii
+252.         self.check_circular = check_circular
+253.         self.allow_nan = allow_nan
+254.         self.sort_keys = sort_keys
+255.         self.use_decimal = use_decimal
+256.         self.namedtuple_as_object = namedtuple_as_object
+257.         self.tuple_as_array = tuple_as_array
+258.         self.iterable_as_array = iterable_as_array
+259.         self.bigint_as_string = bigint_as_string
+260.         self.item_sort_key = item_sort_key
+261.         self.for_json = for_json
+262.         self.ignore_nan = ignore_nan
+263.         self.int_as_string_bitcount = int_as_string_bitcount
+264.         self.omit_none = omit_none
+265.         self.key_transform = key_transform
+266.         self.float_precision = float_precision
+267.         if indent is not None and not isinstance(indent, string_types):
+268.             indent = indent * ' '
+269.         self.indent = indent
+270.         if separators is not None:
+271.             self.item_separator, self.key_separator = separators
+272.         if indent is not None:
+273.             self.item_separator = ','
+274.         if default is not None:
+275.             self.default = default
+276.         self.encoding = encoding
+277. 
+278.     def default(self, o):
+279.         """Implement this method in a subclass such that it returns
+280.         a serializable object for ``o``, or calls the base implementation
+281.         (to raise a ``TypeError``).
+282. 
+283.         For example, to support arbitrary iterators, you could
+284.         implement default like this::
+285. 
+286.             def default(self, o):
+287.                 try:
+288.                     iterable = iter(o)
+289.                 except TypeError:
+290.                     pass
+291.                 else:
+292.                     return list(iterable)
+293.                 return JSONEncoder.default(self, o)
+294. 
+295.         """
+296.         raise TypeError('Object of type %s is not JSON serializable' %
+297.                         o.__class__.__name__)
+298. 
+299.     def encode(self, o):
+300.         """Return a JSON string representation of a Python data structure.
+301. 
+302.         >>> from simplejson import JSONEncoder
+303.         >>> JSONEncoder().encode({"foo": ["bar", "baz"]})
+304.         '{"foo": ["bar", "baz"]}'
+305. 
+306.         """
+307.         # This is for extremely simple cases and benchmarks.
+308.         if isinstance(o, binary_type):
+309.             _encoding = self.encoding
+310.             if (_encoding is not None and not (_encoding == 'utf-8')):
+311.                 o = text_type(o, _encoding)
+312.         if isinstance(o, string_types):
+313.             if self.ensure_ascii:
+314.                 return encode_basestring_ascii(o)
+315.             else:
+316.                 return encode_basestring(o)
+317.         # This doesn't pass the iterator directly to ''.join() because the
+318.         # exceptions aren't as detailed.  The list call should be roughly
+319.         # equivalent to the PySequence_Fast that ''.join() would do.
+320.         chunks = self.iterencode(o)
+321.         if not isinstance(chunks, (list, tuple)):
+322.             chunks = list(chunks)
+323.         if self.ensure_ascii:
+324.             return ''.join(chunks)
+325.         else:
+326.             return u''.join(chunks)
+327. 
+328.     def iterencode(self, o):
+329.         """Encode the given object and yield each string
+330.         representation as available.
+331. 
+332.         For example::
+333. 
+334.             for chunk in JSONEncoder().iterencode(bigobject):
+335.                 mysocket.write(chunk)
+336. 
+337.         """
+338.         if self.check_circular:
+339.             markers = {}
+340.         else:
+341.             markers = None
+342.         if self.ensure_ascii:
+343.             _encoder = encode_basestring_ascii
+344.         else:
+345.             _encoder = encode_basestring
+346.         if self.encoding != 'utf-8' and self.encoding is not None:
+347.             def _encoder(o, _orig_encoder=_encoder, _encoding=self.encoding):
+348.                 if isinstance(o, binary_type):
+349.                     o = text_type(o, _encoding)
+350.                 return _orig_encoder(o)
+351. 
+352.         _float_precision = self.float_precision
+353.         def floatstr(o, allow_nan=self.allow_nan, ignore_nan=self.ignore_nan,
+354.                 _repr=FLOAT_REPR, _inf=PosInf, _neginf=-PosInf):
+355.             # Check for specials. Note that this type of test is processor
+356.             # and/or platform-specific, so do tests which don't depend on
+357.             # the internals.
+358. 
+359.             if o != o:
+360.                 text = 'NaN'
+361.             elif o == _inf:
+362.                 text = 'Infinity'
+363.             elif o == _neginf:
+364.                 text = '-Infinity'
+365.             else:
+366.                 if type(o) != float:
+367.                     # See #118, do not trust custom str/repr
+368.                     o = float(o)
+369.                 if _float_precision is not None:
+370.                     return '%.*f' % (_float_precision, o)
+371.                 return _repr(o)
+372. 
+373.             if ignore_nan:
+374.                 text = 'null'
+375.             elif not allow_nan:
+376.                 raise ValueError(
+377.                     "Out of range float values are not JSON compliant: " +
+378.                     repr(o))
+379. 
+380.             return text
+381. 
+382.         key_memo = {}
+383.         int_as_string_bitcount = (
+384.             53 if self.bigint_as_string else self.int_as_string_bitcount)
+385.         if (c_make_encoder is not None and self.indent is None):
+386.             _iterencode = c_make_encoder(
+387.                 markers, self.default, _encoder, self.indent,
+388.                 self.key_separator, self.item_separator, self.sort_keys,
+389.                 self.skipkeys, self.allow_nan, key_memo, self.use_decimal,
+390.                 self.namedtuple_as_object, self.tuple_as_array,
+391.                 int_as_string_bitcount,
+392.                 self.item_sort_key, self.encoding, self.for_json,
+393.                 self.ignore_nan, decimal.Decimal, self.iterable_as_array)
+394.         else:
+395.             _iterencode = _make_iterencode(
+396.                 markers, self.default, _encoder, self.indent, floatstr,
+397.                 self.key_separator, self.item_separator, self.sort_keys,
+398.                 self.skipkeys, self.use_decimal,
+399.                 self.namedtuple_as_object, self.tuple_as_array,
+400.                 int_as_string_bitcount,
+401.                 self.item_sort_key, self.encoding, self.for_json,
+402.                 self.iterable_as_array,
+403.                 _omit_none=self.omit_none,
+404.                 _key_transform=self.key_transform,
+405.                 Decimal=decimal.Decimal)
+406.         try:
+407.             return _iterencode(o, 0)
+408.         finally:
+409.             key_memo.clear()
+410. 
+411. 
+412. class JSONEncoderForHTML(JSONEncoder):
+413.     """An encoder that produces JSON safe to embed in HTML.
+414. 
+415.     To embed JSON content in, say, a script tag on a web page, the
+416.     characters &, < and > should be escaped. They cannot be escaped
+417.     with the usual entities (e.g. &amp;) because they are not expanded
+418.     within <script> tags.
+419. 
+420.     This class also escapes the line separator and paragraph separator
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 18s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/tests/test_indent.py.**
+
+/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/tests/test_indent.py (lines 1-220)
+
+<details>
+<summary>87 lines</summary>
+
+```
+1. from unittest import TestCase
+2. import textwrap
+3. 
+4. import simplejson as json
+5. from simplejson.compat import StringIO
+6. 
+7. class TestIndent(TestCase):
+8.     def test_indent(self):
+9.         h = [['blorpie'], ['whoops'], [], 'd-shtaeou', 'd-nthiouh',
+10.              'i-vhbjkhnth',
+11.              {'nifty': 87}, {'field': 'yes', 'morefield': False} ]
+12. 
+13.         expect = textwrap.dedent("""\
+14.         [
+15.         \t[
+16.         \t\t"blorpie"
+17.         \t],
+18.         \t[
+19.         \t\t"whoops"
+20.         \t],
+21.         \t[],
+22.         \t"d-shtaeou",
+23.         \t"d-nthiouh",
+24.         \t"i-vhbjkhnth",
+25.         \t{
+26.         \t\t"nifty": 87
+27.         \t},
+28.         \t{
+29.         \t\t"field": "yes",
+30.         \t\t"morefield": false
+31.         \t}
+32.         ]""")
+33. 
+34. 
+35.         d1 = json.dumps(h)
+36.         d2 = json.dumps(h, indent='\t', sort_keys=True, separators=(',', ': '))
+37.         d3 = json.dumps(h, indent='  ', sort_keys=True, separators=(',', ': '))
+38.         d4 = json.dumps(h, indent=2, sort_keys=True, separators=(',', ': '))
+39. 
+40.         h1 = json.loads(d1)
+41.         h2 = json.loads(d2)
+42.         h3 = json.loads(d3)
+43.         h4 = json.loads(d4)
+44. 
+45.         self.assertEqual(h1, h)
+46.         self.assertEqual(h2, h)
+47.         self.assertEqual(h3, h)
+48.         self.assertEqual(h4, h)
+49.         self.assertEqual(d3, expect.replace('\t', '  '))
+50.         self.assertEqual(d4, expect.replace('\t', '  '))
+51.         # NOTE: Python 2.4 textwrap.dedent converts tabs to spaces,
+52.         #       so the following is expected to fail. Python 2.4 is not a
+53.         #       supported platform in simplejson 2.1.0+.
+54.         self.assertEqual(d2, expect)
+55. 
+56.     def test_indent0(self):
+57.         h = {3: 1}
+58.         def check(indent, expected):
+59.             d1 = json.dumps(h, indent=indent)
+60.             self.assertEqual(d1, expected)
+61. 
+62.             sio = StringIO()
+63.             json.dump(h, sio, indent=indent)
+64.             self.assertEqual(sio.getvalue(), expected)
+65. 
+66.         # indent=0 should emit newlines
+67.         check(0, '{\n"3": 1\n}')
+68.         # indent=None is more compact
+69.         check(None, '{"3": 1}')
+70. 
+71.     def test_separators(self):
+72.         lst = [1,2,3,4]
+73.         expect = '[\n1,\n2,\n3,\n4\n]'
+74.         expect_spaces = '[\n1, \n2, \n3, \n4\n]'
+75.         # Ensure that separators still works
+76.         self.assertEqual(
+77.             expect_spaces,
+78.             json.dumps(lst, indent=0, separators=(', ', ': ')))
+79.         # Force the new defaults
+80.         self.assertEqual(
+81.             expect,
+82.             json.dumps(lst, indent=0, separators=(',', ': ')))
+83.         # Added in 2.1.4
+84.         self.assertEqual(
+85.             expect,
+86.             json.dumps(lst, indent=0))
+87.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 18s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/tests/test_separators.py.**
+
+/tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/tests/test_separators.py (lines 1-220)
+
+<details>
+<summary>43 lines</summary>
+
+```
+1. import textwrap
+2. from unittest import TestCase
+3. 
+4. import simplejson as json
+5. 
+6. 
+7. class TestSeparators(TestCase):
+8.     def test_separators(self):
+9.         h = [['blorpie'], ['whoops'], [], 'd-shtaeou', 'd-nthiouh', 'i-vhbjkhnth',
+10.              {'nifty': 87}, {'field': 'yes', 'morefield': False} ]
+11. 
+12.         expect = textwrap.dedent("""\
+13.         [
+14.           [
+15.             "blorpie"
+16.           ] ,
+17.           [
+18.             "whoops"
+19.           ] ,
+20.           [] ,
+21.           "d-shtaeou" ,
+22.           "d-nthiouh" ,
+23.           "i-vhbjkhnth" ,
+24.           {
+25.             "nifty" : 87
+26.           } ,
+27.           {
+28.             "field" : "yes" ,
+29.             "morefield" : false
+30.           }
+31.         ]""")
+32. 
+33. 
+34.         d1 = json.dumps(h)
+35.         d2 = json.dumps(h, indent='  ', sort_keys=True, separators=(' ,', ' : '))
+36. 
+37.         h1 = json.loads(d1)
+38.         h2 = json.loads(d2)
+39. 
+40.         self.assertEqual(h1, h)
+41.         self.assertEqual(h2, h)
+42.         self.assertEqual(d2, expect)
+43.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 28s</sub>
+
+### ✅ `sql`
+
+**Track bugfix todos**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "description": "Track bugfix todos",
+  "query": "INSERT INTO todos (id, title, description, status) VALUES\n  ('reproduce-separator-indent-bug', 'Reproduce separators+indent bug', 'Run focused container tests and add a temporary verification test that demonstrates the item separator is overwritten when indent is set.', 'in_progress'),\n  ('fix-encoder-separator-override', 'Fix encoder separator override', 'Patch simplejson/encoder.py so custom item separators are preserved when indent is provided while keeping the default compact comma behavior intact.', 'pending'),\n  ('validate-and-cleanup', 'Validate and cleanup', 'Run the required pytest targets in the container and remove the temporary verification test changes before finishing.', 'pending');"
+}
+```
+
+</details>
+
+```
+3 row(s) inserted. Last inserted row ID: 3.
+```
+
+
+---
+
+<sub>⏱️ 32s</sub>
+
+### ✅ `apply_patch`
+
+<details>
+<summary>Arguments</summary>
+
+```json
+"*** Begin Patch\n*** Add File: /mnt/batch/tasks/workitems/adfv2-test_gen_rubric/job-1/4174e97d-eb35-426b-87f3-537631955c8a/wd/.copilot/session-state/6a7ef699-1330-4ee1-831b-54d94bb920f9/plan.md\n+1. Reproduce the indent/separators regression with a temporary focused test and the existing targeted pytest commands.\n+2. Patch the encoder logic so indentation only changes the default separator, not an explicitly supplied one.\n+3. Remove the temporary test changes, rerun the required tests in the container, and inspect the final diff.\n*** End Patch\n"
+```
+
+</details>
+
+```
+Added 1 file(s): /mnt/batch/tasks/workitems/adfv2-test_gen_rubric/job-1/4174e97d-eb35-426b-87f3-537631955c8a/wd/.copilot/session-state/6a7ef699-1330-4ee1-831b-54d94bb920f9/plan.md
+```
+
+
+---
+
+<sub>⏱️ 40s</sub>
+
+### 💬 Copilot
+
+I found the likely culprit: the constructor is unconditionally resetting `item_separator` after applying the user’s tuple. I’m reproducing it cleanly now.
+
+---
+
+<sub>⏱️ 43s</sub>
+
+### ✅ `bash`
+
+**Reproduce separator bug in container**
+
+$ docker exec bugbash-060c54fe bash -lc 'cd /repo && pip install -e . >/tmp/pip-install.log 2>&1 && python3 - <<"PY"
+import simplejson as json
+print(json.dumps([1,2,3,4], indent=0, separators=(", ", ": ")))
+PY
+python3 -m pytest simplejson/tests/test_indent.py::TestIndent::test_separators simplejson/tests/test_separators.py::TestSeparators::test_separators -xvs'
+
+<details>
+<summary>42 lines</summary>
+
+```
+[
+1,
+2,
+3,
+4
+]
+============================= test session starts ==============================
+platform linux -- Python 3.11.15, pytest-9.0.3, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+collecting ... collected 2 items
+
+simplejson/tests/test_indent.py::TestIndent::test_separators FAILED
+
+=================================== FAILURES ===================================
+__________________________ TestIndent.test_separators __________________________
+
+self = <simplejson.tests.test_indent.TestIndent testMethod=test_separators>
+
+    def test_separators(self):
+        lst = [1,2,3,4]
+        expect = '[\n1,\n2,\n3,\n4\n]'
+        expect_spaces = '[\n1, \n2, \n3, \n4\n]'
+        # Ensure that separators still works
+>       self.assertEqual(
+            expect_spaces,
+            json.dumps(lst, indent=0, separators=(', ', ': ')))
+E       AssertionError: '[\n1, \n2, \n3, \n4\n]' != '[\n1,\n2,\n3,\n4\n]'
+E         [
+E       - 1, 
+E       ?   -
+E       + 1,
+E       - 2, 
+E       ?   -
+E       + 2,
+E       - 3, 
+E       ?   -
+E       + 3,
+E         4
+E         ]
+
+simplejson/tests/test_indent.py:76: AssertionError
+=========================== short test summary info ============================
+FAILED simplejson/tests/test_indent.py::TestIndent::test_separators - Asserti...
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+============================== 1 failed in 0.03s ===============================
+<exited with exit code 1>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 57s</sub>
+
+### 💬 Copilot
+
+I’ve got a one-line root cause; I’m adding a temporary repro test so the fix is proven against the exact regression.
+
+---
+
+<sub>⏱️ 57s</sub>
+
+### ✅ `apply_patch`
+
+<details>
+<summary>Arguments</summary>
+
+```json
+"*** Begin Patch\n*** Update File: /tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/tests/test_indent.py\n@@\n     def test_separators(self):\n         lst = [1,2,3,4]\n         expect = '[\\n1,\\n2,\\n3,\\n4\\n]'\n         expect_spaces = '[\\n1, \\n2, \\n3, \\n4\\n]'\n         # Ensure that separators still works\n@@\n         # Added in 2.1.4\n         self.assertEqual(\n             expect,\n             json.dumps(lst, indent=0))\n+\n+    def test_temp_custom_item_separator_with_indent(self):\n+        self.assertEqual(\n+            '[\\n1 | \\n2\\n]',\n+            json.dumps([1, 2], indent=0, separators=(' | ', ': ')))\n*** End Patch\n"
+```
+
+</details>
+
+```
+Modified 1 file(s): /tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/tests/test_indent.py
+```
+
+
+---
+
+<sub>⏱️ 1m 1s</sub>
+
+### ✅ `bash`
+
+**Run temporary failing repro test**
+
+$ docker exec bugbash-060c54fe bash -lc 'cd /repo && python3 -m pytest simplejson/tests/test_indent.py::TestIndent::test_temp_custom_item_separator_with_indent -xvs'
+
+<details>
+<summary>25 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.11.15, pytest-9.0.3, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+collecting ... collected 1 item
+
+simplejson/tests/test_indent.py::TestIndent::test_temp_custom_item_separator_with_indent FAILED
+
+=================================== FAILURES ===================================
+____________ TestIndent.test_temp_custom_item_separator_with_indent ____________
+
+self = <simplejson.tests.test_indent.TestIndent testMethod=test_temp_custom_item_separator_with_indent>
+
+    def test_temp_custom_item_separator_with_indent(self):
+>       self.assertEqual(
+            '[\n1 | \n2\n]',
+            json.dumps([1, 2], indent=0, separators=(' | ', ': ')))
+E       AssertionError: '[\n1 | \n2\n]' != '[\n1,\n2\n]'
+E         [
+E       - 1 | 
+E       + 1,
+E         2
+E         ]
+
+simplejson/tests/test_indent.py:89: AssertionError
+=========================== short test summary info ============================
+FAILED simplejson/tests/test_indent.py::TestIndent::test_temp_custom_item_separator_with_indent
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+============================== 1 failed in 0.03s ===============================
+<exited with exit code 1>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 6s</sub>
+
+### ✅ `sql`
+
+**Advance bugfix todo**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "description": "Advance bugfix todo",
+  "query": "UPDATE todos SET status = 'done' WHERE id = 'reproduce-separator-indent-bug';\nUPDATE todos SET status = 'in_progress' WHERE id = 'fix-encoder-separator-override';"
+}
+```
+
+</details>
+
+<details>
+<summary>5 lines</summary>
+
+```
+Executed 2 statement(s):
+
+1. UPDATE
+   1 row(s) updated.
+
+2. UPDATE
+   1 row(s) updated.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 10s</sub>
+
+### 💬 Copilot
+
+The regression is confirmed; I’m landing the minimal fix in the encoder constructor now.
+
+---
+
+<sub>⏱️ 1m 10s</sub>
+
+### ✅ `apply_patch`
+
+<details>
+<summary>Arguments</summary>
+
+```json
+"*** Begin Patch\n*** Update File: /tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/encoder.py\n@@\n-        if separators is not None:\n-            self.item_separator, self.key_separator = separators\n-        if indent is not None:\n+        if separators is not None:\n+            self.item_separator, self.key_separator = separators\n+        elif indent is not None:\n             self.item_separator = ','\n*** End Patch\n"
+```
+
+</details>
+
+```
+Modified 1 file(s): /tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo/simplejson/encoder.py
+```
+
+
+---
+
+<sub>⏱️ 1m 15s</sub>
+
+### 💬 Copilot
+
+This should preserve explicit separators while keeping the existing pretty-print default. I’m verifying that behavior now.
+
+---
+
+<sub>⏱️ 1m 16s</sub>
+
+### ✅ `bash`
+
+**Verify fix with targeted tests**
+
+$ docker exec bugbash-060c54fe bash -lc 'cd /repo && python3 -m pytest simplejson/tests/test_indent.py::TestIndent::test_temp_custom_item_separator_with_indent simplejson/tests/test_indent.py::TestIndent::test_separators simplejson/tests/test_separators.py::TestSeparators::test_separators -xvs'
+
+<details>
+<summary>10 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.11.15, pytest-9.0.3, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+collecting ... collected 3 items
+
+simplejson/tests/test_indent.py::TestIndent::test_temp_custom_item_separator_with_indent PASSED
+simplejson/tests/test_indent.py::TestIndent::test_separators PASSED
+simplejson/tests/test_separators.py::TestSeparators::test_separators PASSED
+
+============================== 3 passed in 0.02s ===============================
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 25s</sub>
+
+### 💬 Copilot
+
+The behavior is fixed; I’m now removing the temporary repro and leaving just the encoder patch.
+
+---
+
+<sub>⏱️ 1m 25s</sub>
+
+### ✅ `sql`
+
+**Mark validation started**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "description": "Mark validation started",
+  "query": "UPDATE todos SET status = 'done' WHERE id = 'fix-encoder-separator-override';\nUPDATE todos SET status = 'in_progress' WHERE id = 'validate-and-cleanup';"
+}
+```
+
+</details>
+
+<details>
+<summary>5 lines</summary>
+
+```
+Executed 2 statement(s):
+
+1. UPDATE
+   1 row(s) updated.
+
+2. UPDATE
+   1 row(s) updated.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 26s</sub>
+
+### ✅ `bash`
+
+**Revert temp test and show final diff**
+
+$ git checkout -- simplejson/tests/test_indent.py && docker exec bugbash-060c54fe bash -lc 'cd /repo && python3 -m pytest simplejson/tests/test_indent.py::TestIndent::test_separators simplejson/tests/test_separators.py::TestSeparators::test_separators -xvs' && echo '--- FINAL DIFF ---' && git --no-pager diff
+
+<details>
+<summary>23 lines</summary>
+
+```diff
+============================= test session starts ==============================
+platform linux -- Python 3.11.15, pytest-9.0.3, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+collecting ... collected 2 items
+
+simplejson/tests/test_indent.py::TestIndent::test_separators PASSED
+simplejson/tests/test_separators.py::TestSeparators::test_separators PASSED
+
+============================== 2 passed in 0.02s ===============================
+--- FINAL DIFF ---
+diff --git a/simplejson/encoder.py b/simplejson/encoder.py
+index 442c57e..af6e147 100644
+--- a/simplejson/encoder.py
++++ b/simplejson/encoder.py
+@@ -269,7 +269,7 @@ class JSONEncoder(object):
+         self.indent = indent
+         if separators is not None:
+             self.item_separator, self.key_separator = separators
+-        if indent is not None:
++        elif indent is not None:
+             self.item_separator = ','
+         if default is not None:
+             self.default = default
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 32s</sub>
+
+### 💬 Copilot
+
+I’ve narrowed the final diff to a single conditional change; I’m giving the wider test suite one last pass.
+
+---
+
+<sub>⏱️ 1m 33s</sub>
+
+### ✅ `bash`
+
+**Run full simplejson test suite**
+
+$ docker exec bugbash-060c54fe bash -lc 'cd /repo && python3 -m pytest simplejson/tests -q'
+
+```
+........................................................................ [ 48%]
+........................................................................ [ 97%]
+...                                                                      [100%]
+147 passed in 0.50s
+<exited with exit code 0>
+```
+
+
+---
+
+<sub>⏱️ 1m 39s</sub>
+
+### ✅ `sql`
+
+**Complete todos**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "description": "Complete todos",
+  "query": "UPDATE todos SET status = 'done' WHERE id = 'validate-and-cleanup';\nSELECT id, status FROM todos ORDER BY id;"
+}
+```
+
+</details>
+
+<details>
+<summary>10 lines</summary>
+
+```
+Executed 2 statement(s):
+
+1. UPDATE
+   1 row(s) updated.
+
+2. SELECT
+   3 row(s) returned:
+   
+   | id | status |
+   | --- | --- |
+   | fix-encoder-separator-override | done |
+   | reproduce-separator-indent-bug | done |
+   | validate-and-cleanup | done |
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 40s</sub>
+
+### ✅ `bash`
+
+**Confirm final working tree**
+
+$ git --no-pager status --short
+
+```
+M simplejson/encoder.py
+?? final_prompt.txt
+<exited with exit code 0>
+```
+
+
+---
+
+<sub>⏱️ 1m 47s</sub>
+
+### 💬 Copilot
+
+**Fixed.** The regression came from `JSONEncoder.__init__` always resetting `item_separator` to `','` whenever `indent` was set, even if `separators` was explicitly provided. I changed that logic so the compact comma is only used as the default when no custom separators were supplied.
+
+---
+
+<sub>Generated by [GitHub Copilot CLI](https://github.com/features/copilot/cli)</sub>

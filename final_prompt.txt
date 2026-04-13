@@ -1,0 +1,56 @@
+You are an expert software engineer working in a repository to fix a reported issue.
+
+Your task is to read the issue description, inspect the relevant code and tests, and implement the smallest correct patch.
+
+## Repository
+- Repo: simplejson/simplejson
+- Local repo: /tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo  (read & edit files here)
+- Docker container: bugbash-060c54fe  (test here, repo mounted at /repo)
+
+## Problem Statement
+After upgrading simplejson to the latest version, I noticed that custom separators are being ignored when I also use indentation. For example, I used to do something like:
+
+```python
+import simplejson as json
+result = json.dumps([1, 2, 3, 4], indent=0, separators=(', ', ': '))
+```
+
+I expected the output to be `[\n1, \n2, \n3, \n4\n]` — with a space after the comma between items, like I specified. But instead, all my items are separated by just a bare comma with no space: `[\n1,\n2,\n3,\n4\n]`.
+
+It seems like the `separators` parameter is being completely overridden whenever `indent` is set. The same thing happens with `json.dump()` to a file and when using the `JSONEncoder` class directly. If I pass `separators=(' | ', ': ')` with `indent=2`, the output still uses just a plain comma between items — my custom separator is nowhere to be found.
+
+Weirdly, the `key_separator` (the second element of the tuple) seems to still work fine — it's just the `item_separator` (first element) that gets replaced with a bare comma. And if I don't use `indent` at all, separators work perfectly.
+
+I'm running Python 3.11 on Linux. I don't think this is a platform issue since it happens consistently. Maybe the upgrade changed how indentation mode defaults work? Or possibly there's some new option that is conflicting with the separator settings? I'm not sure what changed but this used to work in the previous version.
+
+## Setup (if needed)
+```bash
+docker exec bugbash-060c54fe bash -c "cd /repo && pip install -e ."
+```
+
+## Testing
+Files are bind-mounted — edits in /tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo are immediately visible
+in the container. No sync step is needed.
+```bash
+docker exec bugbash-060c54fe bash -c "cd /repo && python3 -m pytest simplejson/tests/test_indent.py::TestIndent::test_separators simplejson/tests/test_separators.py::TestSeparators::test_separators -xvs"
+```
+
+## Workflow
+1. **Explore**: Read and explore the local repo at /tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo.
+2. **Root Cause**: Analyze the problem statement to identify the root cause.
+3. **Write a Verification Test**: Write a small focused test that reproduces the bug.
+   - The test should FAIL on the current code and PASS after your fix.
+   - Run the test to confirm it fails.
+4. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo.
+5. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+   docker exec bugbash-060c54fe bash -c "cd /repo && python3 -m pytest simplejson/tests/test_indent.py::TestIndent::test_separators simplejson/tests/test_separators.py::TestSeparators::test_separators -xvs"
+6. **Iterate** until all tests pass.
+7. **Remove Your Verification Test**: Revert ALL test changes.
+   Use `git checkout -- <test_file>` in /tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo to revert each test file.
+8. **Final Patch**: Run `cd /tmp/bugbash_feature-add-acdf1999_goldeneye_s04su_5f/repo && git diff` to output the final patch
+   (bug fix only, no test additions).
+
+IMPORTANT:
+- Only modify files necessary to fix the bug.
+- The verification test is for development only — remove it before the final patch.
+- Ensure ALL existing tests still pass.
